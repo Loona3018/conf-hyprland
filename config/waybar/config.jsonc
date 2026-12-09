@@ -1,0 +1,111 @@
+{
+    "layer": "top",
+    "position": "top",
+    "height": 34,
+    "margin-top": 8,
+    "margin-left": 12,
+    "margin-right": 12,
+    "spacing": 0,
+
+    "modules-left": [
+        "custom/launcher",
+        "hyprland/workspaces"
+    ],
+    "modules-center": [],
+    "modules-right": [
+        "hyprland/window",
+        "backlight",
+        "pulseaudio",
+        "battery",
+        "clock",
+        "network",
+        "tray"
+    ],
+
+    "custom/launcher": {
+        "format": "",
+        "tooltip": false,
+        "on-click": "pkill -x wofi || wofi --show drun --allow-images -i"
+    },
+
+    "hyprland/workspaces": {
+        "format": "{icon}",
+        "on-click": "activate",
+        "sort-by-number": true,
+        "format-icons": {
+            "active": "",
+            "default": "",
+            "urgent": ""
+        },
+        "persistent-workspaces": {
+            "*": 4
+        }
+    },
+
+    "hyprland/window": {
+        "format": "{class}",
+        "max-length": 24,
+        "separate-outputs": true,
+        "fallback": "Bureau",
+        "tooltip-format": "{title}",
+        "rewrite": {
+            "^org\\.mozilla\\.firefox$": "Firefox",
+            "^firefox$": "Firefox",
+            "^org\\.kde\\.dolphin$": "Dolphin",
+            "^kitty$": "Kitty",
+            "^code(-oss)?$": "VS Code",
+            "^spotify$": "Spotify",
+            "^discord$": "Discord",
+            "^[a-z0-9-]+\\.[a-z0-9-]+\\.([a-zA-Z0-9_-]+)$": "$1"
+        }
+    },
+
+    "backlight": {
+        "format": "󰃠  {percent}%"
+    },
+
+    "pulseaudio": {
+        "format": "{icon}  {volume}%",
+        "format-muted": "󰝟  0%",
+        "format-icons": {
+            "headphone": "",
+            "hands-free": "󰂑",
+            "headset": "󰂑",
+            "default": ["", "", ""]
+        },
+        "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+        "scroll-step": 5
+    },
+
+    "battery": {
+        "states": {
+            "warning": 30,
+            "critical": 15
+        },
+        "format": "{icon}  {capacity}%",
+        "format-charging": "  {capacity}%",
+        "format-plugged": "  {capacity}%",
+        "format-icons": ["", "", "", "", ""]
+    },
+
+    "clock": {
+        "format": "  {:%H:%M}",
+        "format-alt": "  {:%a %d %b  %H:%M}",
+        "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>"
+    },
+
+    "network": {
+        "format-wifi": "",
+        "format-ethernet": "󰈀",
+        "format-linked": "󰈀",
+        "format-disconnected": "󰖪",
+        "tooltip-format-wifi": "{essid} ({signalStrength}%) — {ipaddr}",
+        "tooltip-format-ethernet": "{ifname}: {ipaddr}/{cidr}",
+        "tooltip-format-disconnected": "Hors ligne"
+    },
+
+    "tray": {
+        "icon-size": 15,
+        "spacing": 6
+    }
+}

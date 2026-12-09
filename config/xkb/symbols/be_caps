@@ -1,0 +1,11 @@
+default partial alphanumeric_keys
+xkb_symbols "basic" {
+    include "be(basic)"
+    name[Group1] = "Belgian";
+
+    replace key <CAPS> {
+        type[Group1] = "FOUR_LEVEL",
+        symbols[Group1] = [ less, greater, backslash, backslash ]
+    };
+    modifier_map None { <CAPS> };
+};

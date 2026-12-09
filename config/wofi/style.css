@@ -1,0 +1,56 @@
+window {
+    margin: 0px;
+    border: 1.5px solid #d4d4d4;
+    border-radius: 12px;
+    background-color: rgba(11, 11, 11, 0.94);
+    font-family: "JetBrainsMono Nerd Font", sans-serif;
+    font-size: 13px;
+}
+
+#input {
+    margin: 12px;
+    padding: 8px 14px;
+    border: 1px solid #3a3a3a;
+    border-radius: 999px;
+    color: #eaeaea;
+    background-color: #161616;
+    outline: none;
+}
+
+#inner-box {
+    margin: 0px 12px 12px 12px;
+    border: none;
+    background-color: transparent;
+}
+
+#outer-box {
+    margin: 0px;
+    border: none;
+    background-color: transparent;
+}
+
+#scroll {
+    margin: 0px;
+    border: none;
+}
+
+#text {
+    margin: 4px 8px;
+    color: #d4d4d4;
+}
+
+#entry {
+    padding: 6px 10px;
+    border-radius: 8px;
+    margin-bottom: 2px;
+}
+
+#entry:selected {
+    background-color: #f0f0f0;
+    border-radius: 8px;
+}
+
+#entry:selected #text {
+    color: #0b0b0b;
+    font-weight: 700;
+}
